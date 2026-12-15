@@ -7,6 +7,7 @@ import inspect, os, sys, nbformat as nbf
 B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
 sys.path.insert(0, f"{B}/scripts")
 import gnn_model as gm
+from nb_guide import GUIDE
 os.makedirs(f"{B}/notebooks", exist_ok=True)
 WHICH = sys.argv[1] if len(sys.argv) > 1 else "all"     # all | predict | train | display (only the chosen notebook is rewritten)
 KS = {"kernelspec": {"display_name": "Python 3 (ipykernel)", "language": "python", "name": "python3"}}
@@ -56,6 +57,7 @@ When the dataset has a TPCReco result for the same events, each plot is also mad
 - only ¹⁶O(γ,α)¹²C events with all three points contained are used for the resolution plots.
 
 Kernel: `python3`. It has torch with CUDA, plus tensorflow for `plotting_functions`.""")
+md(GUIDE)
 code(SETUP + """import gnn_model as gm, gnn_datasets as gd, event_display as ED
 import plotting_functions as plf, utility_functions as utils
 
@@ -72,7 +74,7 @@ MAX_EVENTS = None             # e.g. 2000 for a quick look
 ALPHA_LENGTH_CUT = None       # e.g. (30, 100): alpha length window in mm (the CNN training selection)
 ESTIMATOR = "A"               # event estimator from the per-spacepoint outputs (gm.predict):
                               #  "A"  local weighting + densest mode of the spacepoint votes + 12C fallback (default;
-                              #       README section 9: vertex 0.19 -> 0.11 mm, alpha-length sigma 0.74 -> 0.48 mm
+                              #       docs/STUDY_LOG.md section 9 (repo; README.md here): vertex 0.19 -> 0.11 mm, alpha-length sigma 0.74 -> 0.48 mm
                               #       on Geant4 MC, data disagreement with TPCReco 11.6 % -> 3.7 %), ~30 s per 2.5k events on CPU
                               #  "E0" weighted mean, as used in training/validation
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
@@ -433,7 +435,7 @@ The total loss is the plain sum of the four losses. The offsets are trained only
 
 `event_estimates` (weighted mean of the SP votes) is used for validation during training. At inference,
 `gm.predict` uses `gm.estimate_A` by default: local weighting plus the densest mode of the votes plus a ¹²C fallback,
-computed from the same network outputs. It halves the vertex error and the α-length spread (README section 9).""")
+computed from the same network outputs. It halves the vertex error and the α-length spread (`error_analysis/REPORT.md`; study log section 9).""")
 code(src(gm.losses) + "\n\n\n" + src(gm.event_estimates))
 
 md("""## 5. Validation metrics
@@ -588,6 +590,7 @@ delay, so they are drawn 7.7 time cells later, where the raw AGET signal is.
 
 **What to change:** the configuration cell (`RUN`, `DATASET`, `ESTIMATOR`, which events). The figures are also saved
 to `notebooks/output/event_display/<RUN>_<dataset>/`.""")
+md(GUIDE)
 code(SETUP + """import gnn_model as gm, gnn_datasets as gd, event_display_tpc as EDT
 from IPython.display import Image""")
 md("## Configuration")

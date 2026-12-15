@@ -183,6 +183,41 @@ In short:
 - **Unlike TPCReco**, it also identifies the reaction (¹⁶O vs ⁸Be: 99.8 % / 96.8 % on MC) and reconstructs all
   three α of ⁸Be events.
 
+## Notebooks: which one shows what, and why their numbers differ
+
+The notebooks use the same model code, but they evaluate **different test samples**. Since 2026-12-15 they all use
+the same event estimator (A) for the v1 models. Every notebook starts with the same note, and here is the short
+version:
+
+| notebook | model | test sample | TPCReco on the same events |
+|---|---|---|---|
+| `notebooks/GNN_predict_resolution.ipynb` (default) | `v1_geant` | **Geant4** MC, held-out 10 % of the training simulation (flat Eγ, both reactions, straggling) | no |
+| `ELITPC_analysis_GNN_v1_geant.ipynb` | `v1_geant` | **toy-ionisation** MC at Eγ = 9.78 MeV, plus real data | yes |
+| `ELITPC_analysis_GNN_v1_toy.ipynb` | `v1_toy` | same as the line above | yes |
+| `ELITPC_analysis_GNN.ipynb` (historical) | `v0_mirror`, estimator E0 | same as the line above | yes |
+
+The same model (`v1_geant`, estimator A) on the two samples:
+
+| | Geant4 test (prediction notebook) | toy E9.78 (analysis notebook) | TPCReco on toy E9.78 |
+|---|---|---|---|
+| vertex σ_rob x / y / z [mm] | 0.08 / 0.08 / 0.06 | 0.10 / 0.09 / 0.07 | 0.21 / 0.20 / 0.19 |
+| α end σ_rob x / y / z [mm] | 0.55 / 0.54 / 0.48 | 2.0 / 2.2 / 2.2 | 2.6 / 2.8 / 2.7 |
+| α length bias / σ_rob [mm] | −0.01 / 0.48 | −2.87 / 0.30 | −3.44 / 0.26 |
+
+The two samples differ in three ways:
+- **The toy sample's α end is wrong by construction.** The toy ionisation leaves the last ~3 mm of the α almost
+  uncharged, so both algorithms end ~3 mm early. That causes the −3 mm bias, the ~2 mm α-end resolution and the
+  low plotting_functions "efficiency". It is a property of the sample; on Geant4 the GNN α length is unbiased.
+- **The toy sample has no range straggling and a single Eγ.** The length scatter around the truth is therefore smaller
+  there (0.30 mm) than on Geant4 (0.48 mm).
+- **Only the Geant4 sample matches the training simulation** for `v1_geant`.
+
+**Reproducing one notebook in another.** Set `DATASET = "toy130_E9.78"` in the prediction notebook to get the
+analysis-notebook numbers. It gives the same 1966 events and the same values, and also draws the TPCReco plots.
+Set `ESTIMATOR = "E0"` to see the training-time estimator, which has 1.5–2× larger errors.
+
+Figures quoted in `docs/STUDY_LOG.md` sections 5–8 predate estimator A (they use E0); section 9 has both.
+
 ## Known limitations
 
 - **Electronics model.** The GNN learns the simulated detector response. On MC with a different electronics response

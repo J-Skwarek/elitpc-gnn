@@ -459,6 +459,27 @@ looks like one short track (R ≈ 0.97 vs 1.0 for ¹²C). The network's class sh
 
 These need retraining and better MC (report plans B and C).
 
+## 9b. All notebooks on estimator A (2026-12-15)
+
+`scripts/infer_A.py <run>` writes `infer/*_<run>_A.npz`, and `build_analysis_nb.py` uses those files
+(`EST=E0` gives the old ones back). `ELITPC_analysis_GNN_v1_{geant,toy}.ipynb` were re-run and their conclusions
+rewritten. Every notebook now starts with the same "why the numbers differ" note (`scripts/nb_guide.py`): the
+remaining differences are the test samples (Geant4 test split vs toy E9.78) and, for the historical v0 notebook, the
+model.
+
+Check: the prediction-notebook code run on `toy130_E9.78` reproduces the analysis notebook exactly (1966 events,
+vertex σ_rob 0.096 / 0.087 / 0.070 mm, α length −2.87 / 0.304 mm).
+
+| toy E9.78 MC | v1_geant E0 → A | v1_toy E0 → A |
+|---|---|---|
+| vertex median (E9.78 best) | 0.22 → 0.13 mm | → 0.14 mm |
+| α-length bias at 9.85 MeV "tails" | −1.19 → −2.47 mm (now as at 9.78: −2.87) | +2.80 → +0.04 mm |
+| data: α length differs from TPCReco > 5 mm | 11 % → 4 % | 27 % → 6 % |
+| data: Eγ σ_rob | 0.147 → 0.121 MeV | 0.194 → 0.137 MeV |
+
+- Most of v1_toy's apparent "kinematics recall" with E0 was the estimator.
+- v1_geant stays the default: it has no toy end gap, and the narrowest Eγ peak on data.
+
 ## 10. Notebooks (`notebooks/`, built by `scripts/build_gnn_notebooks.py [all|predict|train|display]`)
 
 | notebook | what it does |

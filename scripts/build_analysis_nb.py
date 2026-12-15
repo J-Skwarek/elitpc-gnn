@@ -1,9 +1,13 @@
 """Build ELITPC_analysis_GNN.ipynb: a copy of PythonAnalysis/ipynb/ELITPC_analysis.ipynb (TPCReco MC resolution and
 efficiency plots) with the same plotting_functions calls, made for the GNN and for TPCReco on the SAME MC events,
 plus a generalisation check and the real-data comparison. Execute with nbclient (python3 kernel)."""
-import os, nbformat as nbf
+import os, sys, nbformat as nbf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nb_guide import GUIDE
 RUN = os.environ.get("RUN", "v0_mirror")          # trained model (runs/<RUN>/), inference files infer/*_<RUN>.npz
 V0 = RUN == "v0_mirror"
+EST = "E0" if V0 else os.environ.get("EST", "A")      # event estimator of the inference files (A = gm.estimate_A)
+INF = RUN + ("_A" if EST == "A" else "")             # infer/*_<INF>.npz (infer_A.py writes *_<run>_A.npz)
 nb = nbf.v4.new_notebook()
 C = []
 md = lambda s: C.append(nbf.v4.new_markdown_cell(s))
@@ -32,6 +36,7 @@ used here.
 - Only ¹⁶O(γ,α)¹²C events are used (as in the original two-prong sample). ⁸Be events are excluded.
 """)
 
+md(GUIDE)
 code(("""from datetime import datetime
 import importlib, sys, os
 import numpy as np
@@ -45,7 +50,8 @@ import plotting_functions as plf
 import utility_functions as utils
 import compare_lib as L
 
-RUN = "__RUN__"
+RUN = "__RUN__"          # model
+INF = "__INF__"          # inference files infer/*_<INF>.npz (suffix _A: estimator A, as in notebooks/*.ipynb)
 BASE = "/home/jovyan/TPCReco/claude_results/ml_gnn/nb_analysis" + ("" if RUN == "v0_mirror" else "/" + RUN)
 for d in ("gnn", "tpcreco", "gnn_E9.85", "tpcreco_E9.85"):
     os.makedirs(f"{BASE}/{d}/fig_png", exist_ok=True)
@@ -54,10 +60,10 @@ def figdir(d):          # plotting_functions saves to ./fig_png/<name>.png: one 
 
 params = {'legend.fontsize': 'xx-large', 'figure.figsize': (10, 7), 'axes.labelsize': 'xx-large',
           'axes.titlesize': 'xx-large', 'xtick.labelsize': 'xx-large', 'ytick.labelsize': 'xx-large'}
-plt.rcParams.update(params)""").replace("__RUN__", RUN))
+plt.rcParams.update(params)""").replace("__RUN__", RUN).replace("__INF__", INF))
 
 md("### Load the dataset and convert to pandas DataFrame")
-code("""M = L.mc(run=RUN)                     # one row per generated event: truth t_*, TPCReco r_*, GNN g_*
+code("""M = L.mc(run=INF)                     # one row per generated event: truth t_*, TPCReco r_*, GNN g_*
 cols = utils.columnsXYZ        # xVtx, xAlpha, xCarbon, yVtx, ... (same layout as the original notebook)
 
 def to_df(S, algo, sel):
@@ -80,7 +86,7 @@ md("""### Event display (GNN)
 UVW projections of a few events. Colours are the GNN hit classes; symbols mark the endpoints (vertex, α end, ¹²C end)
 for truth, the GNN and TPCReco.""")
 code("""import event_display as ED
-H = dict(np.load(f"/home/jovyan/TPCReco/claude_results/ml_gnn/infer/mc_c0_{RUN}_hits.npz"))
+H = dict(np.load(f"/home/jovyan/TPCReco/claude_results/ml_gnn/infer/mc_c0_{INF}_hits.npz"))
 rows = np.where(res_sel & (M["chunk"] == 0))[0][:3]
 evs = [int(np.where((H["src"][:, 1] == 0) & (H["src"][:, 2] == M["i"][r]))[0][0]) for r in rows]
 pts = [{"truth": ("o", "k", [M["t_vtx"][r], M["t_aend"][r], M["t_cend"][r]]),
@@ -203,7 +209,7 @@ A measuring algorithm keeps its bias; a recalling one is pulled towards the 9.78
 code("""figdir("gnn_E9.85")
 gen = {}
 for E, var in (("9.78", "best"), ("9.85", "best"), ("9.85", "base"), ("9.85", "tails"), ("9.5", "base")):
-    S = L.mc(run=RUN, E=E, var=var, chunks=[0])
+    S = L.mc(run=INF, E=E, var=var, chunks=[0])
     sel = (S["rt"] == 1) & S["cont"] & np.isfinite(S["g_vtx"][:, 0]) & np.isfinite(S["r_vtx"][:, 0])
     Lt = L.length(S["t_vtx"], S["t_aend"])[sel]
     out = {"N": int(sel.sum()), "true L median": np.median(Lt)}
@@ -227,7 +233,7 @@ compare:
 2. event-by-event differences, set against the same differences on MC.
 
 Events are tagged ¹⁶O when the TPCReco α range ≥ 49 mm (the tag used in the MC-vs-data study).""")
-code("""D = L.data(run=RUN); k = D["keep"] & np.isfinite(D["g_vtx"][:, 0])
+code("""D = L.data(run=INF); k = D["keep"] & np.isfinite(D["g_vtx"][:, 0])
 o16d = k & (D["r_alphaRange"] >= 49)
 m = M["cont"] & o16 & ok_g & ok_r
 Lt, ct = L.length(M["t_vtx"], M["t_aend"]), L.cos_beam(M["t_vtx"], M["t_aend"])
@@ -273,7 +279,7 @@ if V0:
     code("""display(Image("/home/jovyan/TPCReco/claude_results/ml_gnn/fig/v0/data_bad.png"))
 display(Image("/home/jovyan/TPCReco/claude_results/ml_gnn/fig/v0/data_good.png"))""")
 else:
-    code("""Hd = dict(np.load(f"/home/jovyan/TPCReco/claude_results/ml_gnn/infer/data_{RUN}_hits.npz"))
+    code("""Hd = dict(np.load(f"/home/jovyan/TPCReco/claude_results/ml_gnn/infer/data_{INF}_hits.npz"))
 rng = np.random.default_rng(1)
 for tag, sel in (("bad", bad), ("good", o16d & ~bad)):
     rows = rng.choice(np.where(sel)[0], size=min(4, sel.sum()), replace=False)
@@ -296,7 +302,7 @@ Neither algorithm is a reference on data, so these use only physics constraints 
 
 The MC rows use the E9.78 sample (toy ionisation, mono-energetic, no straggling), so the MC-truth row is idealised.""")
 code("""import data_checks as DC
-T, info = DC.run(RUN)
+T, info = DC.run(INF)
 print(info)
 T.round(3)""")
 
@@ -324,9 +330,15 @@ if not V0:     # retitle the copied introduction for the new model
             "v1_toy": "trained on toy MC with straggling (flat Eγ 8.5–11.5 MeV, both reactions, real noise)"}
     C[0].source = (C[0].source.replace("GNN v0 vs TPCReco", f"GNN {RUN} vs TPCReco")
                    .replace("`ml_gnn/runs/v0_mirror/last.pt`", f"`ml_gnn/runs/{RUN}/best.pt`, {INFO.get(RUN, '')},")
+                   .replace("(`scripts/build_infer.py`, `scripts/infer_gnn.py`)",
+                            "(`scripts/build_infer.py`, `scripts/infer_A.py`; event estimator A, as in `notebooks/`)")
                    .replace("these events are not in the GNN training set (training MC used seed + 1000)",
                             "these events are not in the GNN training set (independent seeds)")
                    .replace("The v0 GNN was trained only at 130 mbar", "This GNN was trained only at 130 mbar"))
+if V0:
+    C[0].source = C[0].source.replace("# ELITPC analysis — GNN v0 vs TPCReco", "# ELITPC analysis — GNN v0 vs TPCReco (historical)\n\n"
+        "**Historical:** the first model (`v0_mirror`), trained on a single Eγ without straggling. It memorised the\n"
+        "kinematics (see the conclusions at the end) and is superseded by `v1_geant`, see `ELITPC_analysis_GNN_v1_geant.ipynb`.", 1)
 nb["cells"] = C
 nb["metadata"] = {"kernelspec": {"display_name": "Python 3 (ipykernel)", "language": "python", "name": "python3"}}
 nbf.write(nb, "/home/jovyan/TPCReco/claude_results/ml_gnn/ELITPC_analysis_GNN" + ("" if V0 else "_" + RUN) + ".ipynb")
