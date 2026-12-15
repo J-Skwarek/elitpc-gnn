@@ -1,0 +1,18 @@
+MC: 4000 events
+  EMPTY          113  (2.8%); only this flag: 0
+  NOISE           26  (0.7%); only this flag: 0
+  UNCONTAINED    459  (11.5%); only this flag: 339
+  EDGE             9  (0.2%); only this flag: 0
+  TIME_EDGE       45  (1.1%); only this flag: 5
+  IMBALANCE       32  (0.8%); only this flag: 0
+  keep_seg 3887 (97.2%), keep_reg 3534 (88.3%); keep_reg by reaction: 16O 2034 / 2317, 8Be 1500 / 1683
+data: 2894 events
+  EMPTY            0  (0.0%); only this flag: 0
+  RECO_OUT        70  (2.4%); only this flag: 16
+  TRUNCATED        9  (0.3%); only this flag: 1
+  EDGE            89  (3.1%); only this flag: 25
+  PILEUP           3  (0.1%); only this flag: 0
+  ARTIFACT        49  (1.7%); only this flag: 24
+  SATURATED      153  (5.3%); only this flag: 123
+  keep_eval 2780 (96.1%); of which ARTIFACT-flagged 40, SATURATED 139
+stray-hit comparison (hits in clusters < 5 % of the plane charge, sum over planes): MC median/p90 0/13, data 0/130; thin (<= 2 strips) data p90 65

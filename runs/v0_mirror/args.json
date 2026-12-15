@@ -1,0 +1,1 @@
+{"name": "v0_mirror", "gpu": 0, "hidden": 128, "iters": 5, "epochs": 60, "lr": 0.001, "mirror": 1, "gain": 1, "variants": 12, "edge_budget": 400000, "workers": 12, "seed": 0, "limit": 0}

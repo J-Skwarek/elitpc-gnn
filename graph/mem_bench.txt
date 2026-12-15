@@ -1,0 +1,15 @@
+RESULT n_hit=3000 deg=8 n_sp=2000 k_sp=0 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=36000 params=500959 peakMB=515 time_s=0.42
+RESULT n_hit=3000 deg=8 n_sp=6000 k_sp=0 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=60000 params=500959 peakMB=815 time_s=0.47
+RESULT n_hit=3000 deg=8 n_sp=25000 k_sp=0 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=174000 params=500959 peakMB=2639 time_s=1.39
+RESULT n_hit=3000 deg=8 n_sp=40000 k_sp=0 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=264000 params=500959 peakMB=4168 time_s=2.10
+RESULT n_hit=5000 deg=8 n_sp=90000 k_sp=0 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=580000 params=500959 peakMB=5399 time_s=5.20
+RESULT n_hit=3000 deg=8 n_sp=6000 k_sp=8 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=108000 params=500959 peakMB=1360 time_s=0.78
+RESULT n_hit=3000 deg=8 n_sp=40000 k_sp=8 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=584000 params=500959 peakMB=6793 time_s=4.77
+RESULT n_hit=3000 deg=16 n_sp=6000 k_sp=0 H=64 iter=5 batch=1 ckpt=0 amp=0 edges=84000 params=500959 peakMB=1112 time_s=0.62
+RESULT n_hit=3000 deg=8 n_sp=6000 k_sp=0 H=128 iter=5 batch=1 ckpt=0 amp=0 edges=60000 params=1984927 peakMB=1622 time_s=1.01
+RESULT n_hit=3000 deg=8 n_sp=40000 k_sp=0 H=128 iter=5 batch=1 ckpt=0 amp=0 edges=264000 params=1984927 peakMB=5047 time_s=5.17
+RESULT n_hit=3000 deg=8 n_sp=40000 k_sp=8 H=64 iter=5 batch=1 ckpt=1 amp=0 edges=584000 params=500959 peakMB=3530 time_s=5.80
+RESULT n_hit=5000 deg=8 n_sp=90000 k_sp=8 H=64 iter=5 batch=1 ckpt=1 amp=0 edges=1300000 params=500959 peakMB=3982 time_s=14.73
+RESULT n_hit=3000 deg=8 n_sp=40000 k_sp=8 H=64 iter=5 batch=1 ckpt=0 amp=1 edges=584000 params=500959 peakMB=3418 time_s=2.04
+RESULT n_hit=3000 deg=8 n_sp=6000 k_sp=0 H=64 iter=5 batch=8 ckpt=0 amp=0 edges=480000 params=500959 peakMB=4720 time_s=4.36
+RESULT n_hit=3000 deg=8 n_sp=6000 k_sp=8 H=64 iter=5 batch=8 ckpt=0 amp=0 edges=864000 params=500959 peakMB=8042 time_s=7.62

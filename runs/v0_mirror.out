@@ -1,0 +1,73 @@
+{'train': 37527, 'val': 378, 'test': 380} load 2s
+params 1603525
+ep   0 67s train 2.415 val 1.875 hit 0.834 ghostAUC 0.921 vtx 14.32 aend 30.00 alen -41.46/8.71 cend 5.45 mem 5.0GB
+ep   1 67s train 1.602 val 1.042 hit 0.945 ghostAUC 0.953 vtx 7.14 aend 17.07 alen -23.42/10.97 cend 2.05 mem 5.0GB
+ep   2 68s train 0.848 val 0.608 hit 0.954 ghostAUC 0.984 vtx 3.07 aend 4.35 alen -6.34/6.15 cend 2.04 mem 5.0GB
+ep   3 68s train 0.511 val 0.373 hit 0.975 ghostAUC 0.993 vtx 2.62 aend 2.70 alen -3.75/4.85 cend 0.88 mem 5.0GB
+ep   4 68s train 0.352 val 0.321 hit 0.982 ghostAUC 0.994 vtx 1.95 aend 2.41 alen -3.13/3.00 cend 0.95 mem 5.0GB
+ep   5 67s train 0.271 val 0.287 hit 0.980 ghostAUC 0.996 vtx 1.51 aend 1.44 alen -1.25/2.33 cend 0.87 mem 5.0GB
+ep   6 67s train 0.215 val 0.247 hit 0.979 ghostAUC 0.997 vtx 1.08 aend 0.99 alen -1.30/1.76 cend 0.56 mem 5.0GB
+ep   7 67s train 0.187 val 0.168 hit 0.987 ghostAUC 0.998 vtx 0.71 aend 0.90 alen -0.97/0.63 cend 0.49 mem 5.0GB
+ep   8 67s train 0.156 val 0.199 hit 0.986 ghostAUC 0.997 vtx 0.94 aend 1.06 alen -1.21/1.11 cend 0.50 mem 5.0GB
+ep   9 67s train 0.143 val 0.144 hit 0.988 ghostAUC 0.998 vtx 0.51 aend 0.69 alen -0.47/0.29 cend 0.63 mem 5.0GB
+ep  10 67s train 0.128 val 0.127 hit 0.988 ghostAUC 0.999 vtx 0.54 aend 0.57 alen -0.48/0.34 cend 0.40 mem 5.0GB
+ep  11 68s train 0.115 val 0.142 hit 0.987 ghostAUC 0.998 vtx 0.67 aend 0.81 alen -0.65/0.33 cend 0.83 mem 5.0GB
+ep  12 67s train 0.112 val 0.149 hit 0.988 ghostAUC 0.998 vtx 0.83 aend 0.73 alen -0.49/0.30 cend 0.39 mem 5.0GB
+ep  13 67s train 0.106 val 0.122 hit 0.988 ghostAUC 0.999 vtx 0.40 aend 0.57 alen -0.30/0.25 cend 0.37 mem 5.0GB
+ep  14 67s train 0.100 val 0.133 hit 0.988 ghostAUC 0.999 vtx 0.39 aend 0.69 alen -0.28/0.28 cend 0.54 mem 5.0GB
+ep  15 67s train 0.097 val 0.114 hit 0.989 ghostAUC 0.999 vtx 0.39 aend 0.43 alen -0.22/0.19 cend 0.38 mem 5.0GB
+ep  16 67s train 0.091 val 0.115 hit 0.990 ghostAUC 0.999 vtx 0.52 aend 0.51 alen -0.29/0.48 cend 0.44 mem 5.0GB
+ep  17 67s train 0.086 val 0.116 hit 0.989 ghostAUC 0.999 vtx 0.33 aend 0.48 alen -0.02/0.29 cend 0.45 mem 5.0GB
+ep  18 67s train 0.081 val 0.156 hit 0.984 ghostAUC 0.999 vtx 0.36 aend 0.51 alen -0.28/0.20 cend 0.30 mem 5.0GB
+ep  19 68s train 0.084 val 0.105 hit 0.990 ghostAUC 0.999 vtx 0.36 aend 0.46 alen -0.09/0.21 cend 0.23 mem 5.0GB
+ep  20 67s train 0.075 val 0.101 hit 0.990 ghostAUC 0.999 vtx 0.32 aend 0.45 alen -0.07/0.14 cend 0.29 mem 5.0GB
+ep  21 68s train 0.073 val 0.091 hit 0.991 ghostAUC 0.999 vtx 0.34 aend 0.43 alen -0.15/0.22 cend 0.38 mem 5.0GB
+ep  22 68s train 0.068 val 0.118 hit 0.988 ghostAUC 0.999 vtx 0.48 aend 0.48 alen -0.39/0.60 cend 0.33 mem 5.0GB
+ep  23 68s train 0.066 val 0.097 hit 0.990 ghostAUC 0.999 vtx 0.44 aend 0.40 alen +0.11/0.24 cend 0.31 mem 5.0GB
+ep  24 66s train 0.063 val 0.109 hit 0.989 ghostAUC 0.999 vtx 0.34 aend 0.36 alen -0.03/0.18 cend 0.31 mem 5.0GB
+ep  25 67s train 0.063 val 0.085 hit 0.991 ghostAUC 0.999 vtx 0.29 aend 0.33 alen -0.12/0.15 cend 0.29 mem 5.0GB
+ep  26 68s train 0.060 val 0.093 hit 0.990 ghostAUC 0.999 vtx 0.31 aend 0.35 alen -0.08/0.16 cend 0.24 mem 5.0GB
+ep  27 69s train 0.058 val 0.095 hit 0.991 ghostAUC 0.999 vtx 0.27 aend 0.38 alen -0.12/0.17 cend 0.21 mem 5.0GB
+ep  28 68s train 0.053 val 0.095 hit 0.990 ghostAUC 0.999 vtx 0.27 aend 0.42 alen -0.01/0.14 cend 0.35 mem 5.0GB
+ep  29 69s train 0.049 val 0.089 hit 0.990 ghostAUC 0.999 vtx 0.27 aend 0.33 alen -0.05/0.11 cend 0.26 mem 5.0GB
+ep  30 67s train 0.047 val 0.087 hit 0.991 ghostAUC 0.999 vtx 0.25 aend 0.33 alen -0.13/0.10 cend 0.19 mem 5.0GB
+ep  31 69s train 0.047 val 0.094 hit 0.990 ghostAUC 0.999 vtx 0.36 aend 0.28 alen +0.00/0.13 cend 0.22 mem 5.0GB
+ep  32 69s train 0.044 val 0.085 hit 0.991 ghostAUC 0.999 vtx 0.19 aend 0.26 alen -0.07/0.09 cend 0.20 mem 5.0GB
+ep  33 66s train 0.041 val 0.091 hit 0.990 ghostAUC 0.999 vtx 0.29 aend 0.31 alen -0.01/0.10 cend 0.18 mem 5.0GB
+ep  34 66s train 0.042 val 0.091 hit 0.991 ghostAUC 0.999 vtx 0.23 aend 0.29 alen -0.06/0.11 cend 0.22 mem 5.0GB
+ep  35 66s train 0.039 val 0.088 hit 0.990 ghostAUC 0.999 vtx 0.28 aend 0.34 alen -0.06/0.09 cend 0.24 mem 5.0GB
+ep  36 67s train 0.037 val 0.092 hit 0.990 ghostAUC 1.000 vtx 0.25 aend 0.28 alen +0.01/0.11 cend 0.23 mem 5.0GB
+ep  37 66s train 0.035 val 0.090 hit 0.990 ghostAUC 1.000 vtx 0.23 aend 0.25 alen +0.01/0.09 cend 0.19 mem 5.0GB
+ep  38 67s train 0.034 val 0.092 hit 0.990 ghostAUC 1.000 vtx 0.19 aend 0.20 alen +0.02/0.08 cend 0.17 mem 5.0GB
+ep  39 66s train 0.033 val 0.091 hit 0.991 ghostAUC 1.000 vtx 0.20 aend 0.22 alen -0.12/0.10 cend 0.21 mem 5.0GB
+ep  40 67s train 0.031 val 0.094 hit 0.990 ghostAUC 1.000 vtx 0.20 aend 0.20 alen -0.02/0.10 cend 0.15 mem 5.0GB
+ep  41 67s train 0.030 val 0.099 hit 0.990 ghostAUC 0.999 vtx 0.19 aend 0.21 alen -0.06/0.10 cend 0.17 mem 5.0GB
+ep  42 67s train 0.029 val 0.097 hit 0.990 ghostAUC 1.000 vtx 0.18 aend 0.21 alen -0.02/0.08 cend 0.14 mem 5.0GB
+ep  43 69s train 0.028 val 0.096 hit 0.990 ghostAUC 1.000 vtx 0.16 aend 0.18 alen -0.01/0.07 cend 0.16 mem 5.0GB
+ep  44 68s train 0.027 val 0.095 hit 0.990 ghostAUC 1.000 vtx 0.17 aend 0.19 alen -0.05/0.06 cend 0.14 mem 5.0GB
+ep  45 67s train 0.026 val 0.099 hit 0.990 ghostAUC 1.000 vtx 0.18 aend 0.17 alen -0.03/0.08 cend 0.13 mem 5.0GB
+ep  46 67s train 0.025 val 0.103 hit 0.990 ghostAUC 1.000 vtx 0.17 aend 0.18 alen -0.09/0.07 cend 0.15 mem 5.0GB
+ep  47 65s train 0.024 val 0.103 hit 0.991 ghostAUC 1.000 vtx 0.15 aend 0.18 alen -0.03/0.07 cend 0.15 mem 5.0GB
+ep  48 68s train 0.023 val 0.105 hit 0.990 ghostAUC 1.000 vtx 0.15 aend 0.18 alen -0.03/0.06 cend 0.13 mem 5.0GB
+ep  49 66s train 0.023 val 0.105 hit 0.991 ghostAUC 1.000 vtx 0.16 aend 0.16 alen -0.04/0.06 cend 0.13 mem 5.0GB
+ep  50 66s train 0.022 val 0.106 hit 0.990 ghostAUC 1.000 vtx 0.15 aend 0.16 alen -0.02/0.05 cend 0.12 mem 5.0GB
+ep  51 66s train 0.022 val 0.106 hit 0.990 ghostAUC 1.000 vtx 0.15 aend 0.15 alen -0.02/0.06 cend 0.11 mem 5.0GB
+ep  52 67s train 0.021 val 0.107 hit 0.991 ghostAUC 1.000 vtx 0.15 aend 0.16 alen -0.05/0.06 cend 0.11 mem 5.0GB
+ep  53 66s train 0.021 val 0.107 hit 0.991 ghostAUC 1.000 vtx 0.14 aend 0.17 alen -0.01/0.05 cend 0.12 mem 5.0GB
+ep  54 70s train 0.020 val 0.108 hit 0.990 ghostAUC 1.000 vtx 0.15 aend 0.15 alen -0.05/0.05 cend 0.12 mem 5.0GB
+ep  55 67s train 0.020 val 0.107 hit 0.990 ghostAUC 1.000 vtx 0.15 aend 0.15 alen -0.03/0.05 cend 0.11 mem 5.0GB
+ep  56 67s train 0.020 val 0.108 hit 0.991 ghostAUC 1.000 vtx 0.14 aend 0.14 alen -0.02/0.04 cend 0.12 mem 5.0GB
+ep  57 66s train 0.020 val 0.108 hit 0.991 ghostAUC 1.000 vtx 0.14 aend 0.14 alen -0.02/0.05 cend 0.11 mem 5.0GB
+ep  58 68s train 0.020 val 0.109 hit 0.991 ghostAUC 1.000 vtx 0.14 aend 0.14 alen -0.03/0.05 cend 0.11 mem 5.0GB
+Traceback (most recent call last):
+  File "/home/jovyan/TPCReco/claude_results/ml_gnn/scripts/train_gnn.py", line 295, in <module>
+    main()
+  File "/home/jovyan/TPCReco/claude_results/ml_gnn/scripts/train_gnn.py", line 276, in main
+    opt.step(); sched.step()
+                ^^^^^^^^^^^^
+  File "/home/jovyan/LArGNN/gnn_env/lib/python3.11/site-packages/torch/optim/lr_scheduler.py", line 230, in step
+    values = self.get_lr()
+             ^^^^^^^^^^^^^
+  File "/home/jovyan/LArGNN/gnn_env/lib/python3.11/site-packages/torch/optim/lr_scheduler.py", line 2087, in get_lr
+    raise ValueError(
+ValueError: Tried to step 44531 times. The specified number of total steps is 44530

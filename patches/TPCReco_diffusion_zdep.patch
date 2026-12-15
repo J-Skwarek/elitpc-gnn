@@ -1,0 +1,196 @@
+diff --git a/MonteCarlo/EventGenerator/include/TPCReco/EProvider.h b/MonteCarlo/EventGenerator/include/TPCReco/EProvider.h
+index 155f4ee..c219dc3 100644
+--- a/MonteCarlo/EventGenerator/include/TPCReco/EProvider.h
++++ b/MonteCarlo/EventGenerator/include/TPCReco/EProvider.h
+@@ -43,4 +43,16 @@ protected:
+ REGISTER_PROVIDER(EProviderGausBW)
+ };
+ 
++/// Flat photon-energy spectrum between minE and maxE [MeV] (e.g. ML training samples that must not
++/// encode a single beam energy in the track lengths).
++class EProviderUniform : public EProvider {
++public:
++    EProviderUniform();
++    double GetEnergy() override;
++protected:
++    void ValidateParamValues() override;
++
++REGISTER_PROVIDER(EProviderUniform)
++};
++
+ #endif //TPCSOFT_EPROVIDER_H
+diff --git a/MonteCarlo/EventGenerator/src/EProvider.cpp b/MonteCarlo/EventGenerator/src/EProvider.cpp
+index 9e62061..690cab3 100644
+--- a/MonteCarlo/EventGenerator/src/EProvider.cpp
++++ b/MonteCarlo/EventGenerator/src/EProvider.cpp
+@@ -54,3 +54,17 @@ void EProviderGausBW::ValidateParamValues() {
+     CheckCondition(std::abs(paramVals["resonanceE"] - paramVals["meanE"]) < 5*paramVals["sigmaE"],
+                    "resonance more than 5 sigma away from the beam energy!");
+ }
++
++EProviderUniform::EProviderUniform() {
++    paramVals["minE"] = 8.5;
++    paramVals["maxE"] = 12.0;
++}
++
++double EProviderUniform::GetEnergy() {
++    return randGen->Uniform(paramVals["minE"], paramVals["maxE"]);
++}
++
++void EProviderUniform::ValidateParamValues() {
++    CheckCondition(paramVals["minE"] >= 0, "minimum energy cannot be smaller than 0!");
++    CheckCondition(paramVals["maxE"] > paramVals["minE"], "maximum energy must be larger than the minimum!");
++}
+diff --git a/MonteCarlo/Modules/EventFileExporter/EventFileExporter.cpp b/MonteCarlo/Modules/EventFileExporter/EventFileExporter.cpp
+index 307a524..d4fcc5e 100644
+--- a/MonteCarlo/Modules/EventFileExporter/EventFileExporter.cpp
++++ b/MonteCarlo/Modules/EventFileExporter/EventFileExporter.cpp
+@@ -1,6 +1,7 @@
+ #include "EventFileExporter.h"
+ #include "TPCReco/SaveCurrentTDirectory.h"
+ #include "TPCReco/ConfigManager.h"
++#include <tuple>
+ 
+ EventFileExporter::EventFileExporter()
+         : file{nullptr}, tpcDataTree{nullptr}, currSimEvent{nullptr}, currPEventTPC{nullptr}, currTrack3D{nullptr},
+@@ -24,6 +25,15 @@ fwk::VModule::EResultFlag EventFileExporter::Init(boost::property_tree::ptree co
+             tpcRecoDataTree->Branch("RecoEvent", &currTrack3D);
+             tpcRecoDataTree->Branch("EventInfo", &currEventInfo);
+         }
++        if (branchName == "TrackCharge") {
++            writeTrackCharge = true;
++            tpcDataTree->Branch("tc_track", &tcTrack);
++            tpcDataTree->Branch("tc_dir", &tcDir);
++            tpcDataTree->Branch("tc_sec", &tcSec);
++            tpcDataTree->Branch("tc_strip", &tcStrip);
++            tpcDataTree->Branch("tc_cell", &tcCell);
++            tpcDataTree->Branch("tc_q", &tcQ);
++        }
+     }
+     //setup OFF branches if there are any:
+     auto disabledBranches = config.get_child_optional("DisabledBranches");
+@@ -48,6 +58,19 @@ fwk::VModule::EResultFlag EventFileExporter::Process(ModuleExchangeSpace &event)
+     currPEventTPC = &(event.tpcPEvt);
+     currEventInfo = &(event.eventInfo);
+     currTrack3D = &(event.track3D);
++    if (writeTrackCharge) {
++        tcTrack.clear(); tcDir.clear(); tcSec.clear(); tcStrip.clear(); tcCell.clear(); tcQ.clear();
++        for (size_t iTrack = 0; iTrack < event.trackPEvt.size(); iTrack++) {
++            for (const auto &kv: event.trackPEvt[iTrack].GetChargeMap()) {
++                tcTrack.push_back(static_cast<short>(iTrack));
++                tcDir.push_back(static_cast<short>(std::get<0>(kv.first)));
++                tcSec.push_back(static_cast<short>(std::get<1>(kv.first)));
++                tcStrip.push_back(static_cast<short>(std::get<2>(kv.first)));
++                tcCell.push_back(static_cast<short>(std::get<3>(kv.first)));
++                tcQ.push_back(static_cast<float>(kv.second));
++            }
++        }
++    }
+     tpcDataTree->Fill();
+     tpcRecoDataTree->Fill();
+     return fwk::VModule::eSuccess;
+diff --git a/MonteCarlo/Modules/EventFileExporter/EventFileExporter.h b/MonteCarlo/Modules/EventFileExporter/EventFileExporter.h
+index aeb0be3..705583b 100644
+--- a/MonteCarlo/Modules/EventFileExporter/EventFileExporter.h
++++ b/MonteCarlo/Modules/EventFileExporter/EventFileExporter.h
+@@ -19,6 +19,11 @@ private:
+     PEventTPC* currPEventTPC;
+     Track3D* currTrack3D;
+     eventraw::EventInfo* currEventInfo;
++    // optional "TrackCharge" branch set: true charge per generator-level track and (dir, section, strip, cell),
++    // before electronics/noise, flattened so that uproot can read it (index into SimEvent tracks = tc_track)
++    bool writeTrackCharge{false};
++    std::vector<short> tcTrack, tcDir, tcSec, tcStrip, tcCell;
++    std::vector<float> tcQ;
+     std::vector<std::string> offBranches;
+     std::vector<std::string> onBranches;
+ 
+diff --git a/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.cpp b/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.cpp
+index 9149906..dee9d25 100644
+--- a/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.cpp
++++ b/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.cpp
+@@ -1,5 +1,8 @@
+ #include "ToyIonizationSimulator.h"
+ #include "TPCReco/ConfigManager.h"
++#include "TPCReco/CommonDefinitions.h"
++#include "TRandom.h"
++#include <cmath>
+ 
+ fwk::VModule::EResultFlag ToyIonizationSimulator::Init(boost::property_tree::ptree config) {
+     // NOTE: Arithmetic BOOST ptree members are accessed via static method: ConfigManager::getScalar<double>(tree, "some.branch")
+@@ -13,6 +16,9 @@ fwk::VModule::EResultFlag ToyIonizationSimulator::Init(boost::property_tree::ptr
+     auto temp = ConfigManager::getScalar<double>(config, "Temperature"); // [K]
+     auto pres = ConfigManager::getScalar<double>(config, "Pressure"); // [mbar]
+     rangeCalc = std::make_unique<IonRangeCalculator>(gas_mixture_type::CO2, pres*1000, temp);
++    rangeStragglingAlpha = optional(config, "RangeStragglingAlpha");
++    rangeStragglingIon = optional(config, "RangeStragglingIon");
++    lateralStraggling = optional(config, "LateralStraggling");
+     return eSuccess;
+ }
+ 
+@@ -25,9 +31,20 @@ fwk::VModule::EResultFlag ToyIonizationSimulator::Process(ModuleExchangeSpace &e
+         auto length = rangeCalc->getIonRangeMM(prim.GetID(),prim.GetKineticEnergy());
+         auto nPoints=std::max((int)(pointsPerMm*length), 10); //minimum 10 points per track
+         auto curve = rangeCalc->getIonBraggCurveMeVPerMM(prim.GetID(),prim.GetKineticEnergy(),nPoints);
++        // Straggling (optional): the mean Bragg curve is stretched to a randomly drawn range (same total deposit),
++        // and the track bends sideways by a random lateral end-point offset growing as (depth/range)^3.
++        const double sRange = (prim.GetID() == pid_type::ALPHA) ? rangeStragglingAlpha : rangeStragglingIon;
++        const double scale = sRange > 0 ? std::max(0.5, 1.0 + gRandom->Gaus(0, sRange)) : 1.0;
++        TVector3 lateral(0, 0, 0);
++        if (lateralStraggling > 0) {
++            TVector3 perp = direction.Orthogonal().Unit();
++            perp.Rotate(gRandom->Uniform(0, 2 * M_PI), direction);
++            lateral = perp * (std::abs(gRandom->Gaus(0, lateralStraggling)) * length * scale);
++        }
+         for(auto ipoint=0; ipoint<=nPoints; ipoint++) { // generate NPOINTS+1 hits along the track
+-            auto depth = ipoint * length / nPoints; // mm
+-            auto hitPosition = origin + direction * depth; // mm
++            auto depth = ipoint * length / nPoints; // mm, along the mean curve
++            auto f = depth / length;
++            auto hitPosition = origin + direction * (depth * scale) + lateral * (f * f * f); // mm
+             auto hitDeposit = curve.Eval(depth) * (length / nPoints); // ADC units
+             t.InsertHit({hitPosition,hitDeposit});
+         }
+@@ -48,6 +65,10 @@ fwk::VModule::EResultFlag ToyIonizationSimulator::Process(ModuleExchangeSpace &e
+     return eSuccess;
+ }
+ 
++double ToyIonizationSimulator::optional(const boost::property_tree::ptree &config, const std::string &key) {
++    return config.get_optional<std::string>(key) ? ConfigManager::getScalar<double>(config, key) : 0.0;
++}
++
+ fwk::VModule::EResultFlag ToyIonizationSimulator::Finish() {
+     return eSuccess;
+ }
+diff --git a/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.h b/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.h
+index 251cf54..ceb65db 100644
+--- a/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.h
++++ b/MonteCarlo/Modules/ToyIonizationSimulator/ToyIonizationSimulator.h
+@@ -14,6 +14,11 @@ public:
+ private:
+     std::unique_ptr<IonRangeCalculator> rangeCalc;
+     double pointsPerMm{1};
++    // optional straggling (all default 0 = deterministic tracks, i.e. the previous behaviour)
++    double rangeStragglingAlpha{0};   // relative Gaussian sigma of the range of ALPHA tracks
++    double rangeStragglingIon{0};     // relative Gaussian sigma of the range of heavier ions (e.g. CARBON_12)
++    double lateralStraggling{0};      // sigma of the lateral end-point displacement, as a fraction of the range
++    static double optional(const boost::property_tree::ptree &config, const std::string &key);
+     REGISTER_MODULE(ToyIonizationSimulator)
+ };
+ 
+diff --git a/MonteCarlo/UtilsMC/src/RunController.cpp b/MonteCarlo/UtilsMC/src/RunController.cpp
+index 5b0252e..c0fd6f1 100644
+--- a/MonteCarlo/UtilsMC/src/RunController.cpp
++++ b/MonteCarlo/UtilsMC/src/RunController.cpp
+@@ -185,6 +185,11 @@ namespace fwk {
+ 	    //
+ 	    if(m=="TPCDigitizerSRC" || m=="TPCDigitizerRandom") {
+ 	      bool enableSimHitsPerTrack = std::find(fModuleSequence.begin(), fModuleSequence.end(), "Track3DBuilder") != fModuleSequence.end();
++	      // ... or when EventFileExporter is asked to write the per-track true charge ("TrackCharge" branch, ML labels)
++	      auto exporterBranches = moduleConfig.get_child_optional("EventFileExporter.EnabledBranches");
++	      if(exporterBranches && std::find(fModuleSequence.begin(), fModuleSequence.end(), "EventFileExporter") != fModuleSequence.end()) {
++	        for(const auto &br : *exporterBranches) if(br.second.data()=="TrackCharge") enableSimHitsPerTrack = true;
++	      }
+ 	      pt::ptree modifiedCfg = *modCfg;
+ 	      modifiedCfg.put("transient.enableSimHitsPerTrack", enableSimHitsPerTrack);  // transient
+ 	      fModules[m]->Init(modifiedCfg);

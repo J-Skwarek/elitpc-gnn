@@ -1,0 +1,35 @@
+PLANAR GRAPHS (MC, mean over U,V,W and events; flat = |cos|<0.2)
+f  method   nodes/plane  edges/node  edge-purity  frag(all)  frag(flat)  hops-alpha(med)  build ms
+1  grid         841       6.9     0.9623     0.0051    0.0064         82           2.2
+1  knn8         841       8.0     0.9754     0.1225    0.2620         46           0.7
+1  knn16        841      16.0     0.9645     0.0030    0.0048         27           1.1
+1  knn8s        841       8.0     0.9609     0.0040    0.0049         48           0.7
+1  knn16s       841      16.0     0.9481     0.0027    0.0032         32           1.0
+1  rad          841      10.0     0.9588     0.0043    0.0052         52           0.3
+1  del          841       5.9     0.9570     0.0025    0.0036         16           2.8
+2  grid         435       6.8     0.9588     0.0040    0.0052         41           1.0
+2  knn8         435       8.0     0.9623     0.0037    0.0047         28           0.4
+2  knn16        435      16.0     0.9519     0.0022    0.0040         23           0.6
+2  knn8s        435       8.0     0.9559     0.0034    0.0041         30           0.3
+2  knn16s       435      16.0     0.9431     0.0019    0.0028         18           0.5
+2  rad          435       8.3     0.9601     0.0040    0.0051         31           0.1
+2  del          435       5.9     0.9514     0.0021    0.0028         12           1.4
+5  grid         191       6.5     0.9490     0.0023    0.0038         25           0.4
+5  knn8         191       8.0     0.9443     0.0020    0.0033         22           0.2
+5  knn16        191      16.0     0.9299     0.0010    0.0018         12           0.2
+5  knn8s        191       8.0     0.9445     0.0018    0.0028         18           0.2
+5  knn16s       191      16.0     0.9278     0.0010    0.0018         11           0.2
+5  rad          191       8.2     0.9461     0.0022    0.0037         23           0.1
+5  del          191       5.8     0.9365     0.0014    0.0017          9           0.7
+
+SPACEPOINTS vs time rebinning f (MC): median / p99 / max candidates, NNLS-kept median, purity all/kept, coverage; max SPs in one time bin
+f=1: cand 7314 / 26917 / 28719  kept 1940  pur 0.738/0.820 (flat 0.453/0.532, steep 0.970)  cov 0.9909 (flat 0.9881)  max/bin 116/1836
+f=2: cand 3859 / 14333 / 14963  kept 992  pur 0.727/0.820 (flat 0.441/0.531, steep 0.964)  cov 0.9908 (flat 0.9880)  max/bin 120/1836
+f=5: cand 1836 / 6679 / 7007  kept 418  pur 0.699/0.814 (flat 0.416/0.511, steep 0.945)  cov 0.9906 (flat 0.9879)  max/bin 134/1920
+(note: MC sample is stratified in |cos|, flat events over-represented vs nature: 1/3 of events have |cos|<0.2 here vs ~20%)
+
+DATA (20 largest-SP events + 180 random): candidates median / p90 / max, hit nodes (sum UVW) median / max
+f=1: SP 6559 / 41781 / 91168   kept 1957 / max 89736   hits 2667 / 4709
+f=2: SP 3482 / 23383 / 49958   kept 987 / max 42762   hits 1378 / 2484
+f=5: SP 1642 / 11692 / 25500   kept 410 / max 18419   hits 598 / 1152
+20 largest data events: |cos th_z| median 0.02, pixel-SPs 43752-91168; f=5 SPs 16960 (max 25500), kept 10252

@@ -1,0 +1,45 @@
+{'train': 75058, 'val': 2355, 'test': 2338} load 27s
+params 1603525
+ep   0 143s train 2.281 val 1.449 hit 0.912 ghostAUC 0.955 vtx 8.38 aend 21.66 alen -29.09/13.85 cend 2.19 mem 5.0GB
+ep   1 213s train 1.004 val 0.596 hit 0.964 ghostAUC 0.987 vtx 2.66 aend 4.23 alen -4.38/7.22 cend 1.11 mem 5.0GB
+ep   2 297s train 0.517 val 0.403 hit 0.977 ghostAUC 0.994 vtx 2.14 aend 2.30 alen +1.14/3.25 cend 1.36 mem 5.0GB
+ep   3 298s train 0.343 val 0.313 hit 0.983 ghostAUC 0.996 vtx 2.11 aend 2.02 alen -1.14/3.00 cend 0.75 mem 5.0GB
+ep   4 297s train 0.270 val 0.238 hit 0.986 ghostAUC 0.997 vtx 1.68 aend 1.39 alen +0.05/2.25 cend 0.94 mem 5.0GB
+ep   5 296s train 0.225 val 0.234 hit 0.986 ghostAUC 0.997 vtx 1.84 aend 1.52 alen -1.57/1.97 cend 0.63 mem 5.0GB
+ep   6 159s train 0.194 val 0.198 hit 0.987 ghostAUC 0.998 vtx 1.43 aend 1.24 alen -1.80/2.34 cend 0.62 mem 5.0GB
+ep   7 144s train 0.167 val 0.196 hit 0.986 ghostAUC 0.998 vtx 0.97 aend 1.05 alen -0.65/1.57 cend 0.91 mem 5.0GB
+ep   8 145s train 0.147 val 0.144 hit 0.989 ghostAUC 0.999 vtx 0.76 aend 0.89 alen -0.24/1.22 cend 0.66 mem 5.0GB
+ep   9 148s train 0.134 val 0.152 hit 0.988 ghostAUC 0.999 vtx 0.87 aend 0.80 alen +0.42/0.94 cend 0.51 mem 5.0GB
+ep  10 146s train 0.124 val 0.121 hit 0.989 ghostAUC 0.999 vtx 0.57 aend 0.72 alen -0.09/0.79 cend 0.46 mem 5.0GB
+ep  11 150s train 0.114 val 0.123 hit 0.990 ghostAUC 0.999 vtx 0.76 aend 1.34 alen -1.66/0.91 cend 0.51 mem 5.0GB
+ep  12 149s train 0.105 val 0.107 hit 0.990 ghostAUC 0.999 vtx 0.42 aend 0.68 alen +0.05/0.83 cend 0.44 mem 5.0GB
+ep  13 147s train 0.100 val 0.105 hit 0.990 ghostAUC 0.999 vtx 0.49 aend 0.57 alen -0.40/0.65 cend 0.37 mem 5.0GB
+ep  14 147s train 0.093 val 0.100 hit 0.990 ghostAUC 0.999 vtx 0.50 aend 0.62 alen -0.19/0.64 cend 0.36 mem 5.0GB
+ep  15 151s train 0.089 val 0.108 hit 0.991 ghostAUC 0.999 vtx 0.53 aend 0.70 alen +0.31/0.85 cend 0.42 mem 5.0GB
+ep  16 150s train 0.086 val 0.091 hit 0.991 ghostAUC 0.999 vtx 0.53 aend 0.55 alen +0.41/0.68 cend 0.36 mem 5.0GB
+ep  17 149s train 0.079 val 0.107 hit 0.990 ghostAUC 0.999 vtx 0.50 aend 0.83 alen +0.40/0.72 cend 0.46 mem 5.0GB
+ep  18 149s train 0.076 val 0.087 hit 0.991 ghostAUC 1.000 vtx 0.39 aend 0.50 alen -0.02/0.57 cend 0.41 mem 5.0GB
+ep  19 148s train 0.073 val 0.085 hit 0.991 ghostAUC 0.999 vtx 0.37 aend 0.51 alen -0.20/0.53 cend 0.38 mem 5.0GB
+ep  20 148s train 0.068 val 0.081 hit 0.991 ghostAUC 1.000 vtx 0.39 aend 0.49 alen +0.11/0.54 cend 0.34 mem 5.0GB
+ep  21 146s train 0.066 val 0.077 hit 0.992 ghostAUC 1.000 vtx 0.32 aend 0.49 alen -0.21/0.56 cend 0.46 mem 5.0GB
+ep  22 147s train 0.063 val 0.082 hit 0.992 ghostAUC 1.000 vtx 0.37 aend 0.55 alen -0.37/0.69 cend 0.33 mem 5.0GB
+ep  23 148s train 0.060 val 0.074 hit 0.992 ghostAUC 1.000 vtx 0.30 aend 0.47 alen -0.15/0.47 cend 0.31 mem 5.0GB
+ep  24 147s train 0.058 val 0.069 hit 0.992 ghostAUC 1.000 vtx 0.27 aend 0.42 alen +0.01/0.39 cend 0.31 mem 5.0GB
+ep  25 149s train 0.055 val 0.076 hit 0.992 ghostAUC 1.000 vtx 0.37 aend 0.53 alen -0.17/0.41 cend 0.35 mem 5.0GB
+ep  26 147s train 0.053 val 0.073 hit 0.992 ghostAUC 1.000 vtx 0.31 aend 0.44 alen -0.02/0.43 cend 0.27 mem 5.0GB
+ep  27 146s train 0.051 val 0.070 hit 0.992 ghostAUC 1.000 vtx 0.30 aend 0.46 alen -0.17/0.40 cend 0.31 mem 5.0GB
+ep  28 147s train 0.049 val 0.069 hit 0.992 ghostAUC 1.000 vtx 0.27 aend 0.43 alen +0.07/0.38 cend 0.26 mem 5.0GB
+ep  29 146s train 0.047 val 0.067 hit 0.992 ghostAUC 1.000 vtx 0.26 aend 0.40 alen -0.10/0.36 cend 0.30 mem 5.0GB
+ep  30 147s train 0.046 val 0.067 hit 0.992 ghostAUC 1.000 vtx 0.21 aend 0.40 alen +0.17/0.34 cend 0.25 mem 5.0GB
+ep  31 147s train 0.044 val 0.069 hit 0.992 ghostAUC 1.000 vtx 0.22 aend 0.37 alen -0.04/0.31 cend 0.27 mem 5.0GB
+ep  32 148s train 0.043 val 0.067 hit 0.992 ghostAUC 1.000 vtx 0.22 aend 0.37 alen +0.12/0.34 cend 0.25 mem 5.0GB
+ep  33 148s train 0.042 val 0.067 hit 0.992 ghostAUC 1.000 vtx 0.22 aend 0.36 alen -0.03/0.32 cend 0.25 mem 5.0GB
+ep  34 146s train 0.041 val 0.067 hit 0.993 ghostAUC 1.000 vtx 0.21 aend 0.37 alen +0.06/0.32 cend 0.24 mem 5.0GB
+ep  35 148s train 0.040 val 0.066 hit 0.993 ghostAUC 1.000 vtx 0.21 aend 0.35 alen -0.05/0.31 cend 0.25 mem 5.0GB
+ep  36 149s train 0.040 val 0.066 hit 0.993 ghostAUC 1.000 vtx 0.21 aend 0.36 alen -0.07/0.31 cend 0.24 mem 5.0GB
+ep  37 148s train 0.039 val 0.066 hit 0.993 ghostAUC 1.000 vtx 0.21 aend 0.34 alen -0.00/0.30 cend 0.24 mem 5.0GB
+ep  38 148s train 0.039 val 0.066 hit 0.993 ghostAUC 1.000 vtx 0.21 aend 0.34 alen -0.00/0.31 cend 0.24 mem 5.0GB
+ep  39 148s train 0.039 val 0.066 hit 0.993 ghostAUC 1.000 vtx 0.20 aend 0.34 alen -0.00/0.30 cend 0.24 mem 5.0GB
+/home/jovyan/TPCReco/claude_results/ml_gnn/scripts/train_gnn.py:307: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(f"{OUT}/best.pt"))
+TEST {"loss": [0.018877907126557594, 0.015404809604161511, 0.006471106718641286, 0.015742197450177343], "hit_acc": 0.9930848504673095, "hit_acc_cls": [0.7217795484727756, 0.9958255418019808, 0.9854416235740456, 0.9887073898371399], "ghost_auc": 0.9997870690721297, "ghost_acc": 0.9936031264676097, "vtx_med": 0.19243189692497253, "vtx_68": 0.27587589621543884, "aend_med": 0.33801108598709106, "aend_68": 0.43522727489471436, "alen_bias": -0.00643157958984375, "alen_res": 0.28412991127967835, "cend_med": 0.227240189909935, "clen_bias": -0.028345108032226562, "clen_res": 0.2689638782501221, "n_events": 2338, "n_contained": 2034}

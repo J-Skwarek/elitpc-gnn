@@ -1,0 +1,1 @@
+{"name": "g190", "gpu": 1, "hidden": 128, "iters": 5, "epochs": 60, "lr": 0.001, "mirror": 1, "gain": 1, "variants": 1, "edge_budget": 400000, "workers": 2, "seed": 0, "limit": 0, "graphs": "graphs_g190", "select": "pos", "eval_only": 0}
