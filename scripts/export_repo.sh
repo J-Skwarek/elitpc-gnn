@@ -10,7 +10,8 @@ for d in scripts notebooks fig nb_analysis graph; do          # fresh copy, no c
   command rm -rf $DST/$d
   tar --exclude=__pycache__ --exclude=.ipynb_checkpoints -cf - $d | tar -xf - -C $DST
 done
-cp README.md PROPOSAL.md ELITPC_analysis_GNN*.ipynb $DST/
+cp ELITPC_analysis_GNN*.ipynb $DST/
+mkdir -p $DST/docs; cp README.md $DST/docs/STUDY_LOG.md; cp PROPOSAL.md $DST/docs/PROPOSAL.md   # the repo README.md is kept
 mkdir -p $DST/error_analysis $DST/quality $DST/runs $DST/mc_configs $DST/external $DST/patches
 cp error_analysis/REPORT.md error_analysis/*.png error_analysis/*.npz $DST/error_analysis/
 cp quality/clean_data.npz quality/clean_mc.npz quality/clean_summary.txt $DST/quality/
