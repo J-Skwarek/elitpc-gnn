@@ -68,7 +68,7 @@ plt.rcParams.update(params)""").replace("__RUN__", RUN).replace("__INF__", INF))
 
 md("### Load the dataset and convert to pandas DataFrame")
 code("""M = L.mc(run=INF)                     # one row per generated event: truth t_*, TPCReco r_*, GNN g_*
-cols = utils.columnsXYZ        # xVtx, xAlpha, xCarbon, yVtx, ... (same layout as the original notebook)
+cols = (utils.columns_XYZ if hasattr(utils, "columns_XYZ") else utils.columnsXYZ)        # xVtx, xAlpha, xCarbon, yVtx, ... (same layout as the original notebook)
 
 def to_df(S, algo, sel):
     t = {"Vtx": S["t_vtx"], "Alpha": S["t_aend"], "Carbon": S["t_cend"]}

@@ -103,7 +103,7 @@ T = gd.truth_and_reco(meta, P)
 print("truth:", meta["truth"], "| TPCReco:", meta["tpcreco"])""")
 
 md("""### Event selection and DataFrames
-Same column layout as the original notebooks: `xVtx_sim`, `xVtx_reco`, `xAlpha_sim`, ... (`utils.columnsXYZ`).
+Same column layout as the original notebooks: `xVtx_sim`, `xVtx_reco`, `xAlpha_sim`, ... (`utils.columns_XYZ`; `utils.columnsXYZ` in older TPCReco).
 Events with a failed reconstruction are excluded from the resolution plots and counted in the efficiency. A GNN
 result needs all three points; when no spacepoint is classified ¹²C, the ¹²C end is NaN ("no 12C found").
 On real data that is expected for ¹²C(γ,α)⁸Be events.""")
@@ -124,7 +124,7 @@ print(f"selected events: {base.sum()}; GNN result: {sel_g.sum()} ({sel_g.sum() /
       f"no 12C found: {(base & no_c).sum()})", end="")
 print(f"; TPCReco alpha+12C result: {sel_r.sum()} ({sel_r.sum() / max(base.sum(), 1):.1%}); both: {both.sum()}" if T["has_reco"] else "")
 
-cols = utils.columnsXYZ
+cols = (utils.columns_XYZ if hasattr(utils, "columns_XYZ") else utils.columnsXYZ)
 def to_df(sel, algo):
     \"\"\"algo 'g' = GNN, 'r' = TPCReco; truth columns are NaN for data.\"\"\"
     reco = {"Vtx": P["vtx"], "Alpha": P["aend"], "Carbon": P["cend"]} if algo == "g" else \\
