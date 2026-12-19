@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sp_tools as sp
 import sp_study as ss
 
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 os.makedirs(f"{B}/fig", exist_ok=True)
 C_MC, C_DATA, C_GHOST, C_REAL = "#2a6fdb", "#e0623a", "#c8c8c8", "#2a6fdb"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,

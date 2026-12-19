@@ -3,6 +3,7 @@ efficiency plots) with the same plotting_functions calls, made for the GNN and f
 plus a generalisation check and the real-data comparison. Execute with nbclient (python3 kernel)."""
 import os, sys, nbformat as nbf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import REPO as REPO_DIR
 from nb_guide import GUIDE
 RUN = os.environ.get("RUN", "v0_mirror")          # trained model (runs/<RUN>/), inference files infer/*_<RUN>.npz
 V0 = RUN == "v0_mirror"
@@ -44,15 +45,18 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Image, display
 
-sys.path.append("/home/jovyan/TPCReco/PythonAnalysis/python/")
-sys.path.insert(0, "/home/jovyan/TPCReco/claude_results/ml_gnn/scripts")
+from pathlib import Path
+REPO = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "scripts" / "paths.py").exists())   # the repository
+sys.path.insert(0, str(REPO / "scripts"))
+from paths import WORK as ML, RUNS, TPCRECO_PYTHON   # ML: working area with graphs_*/, infer/ (see scripts/paths.py)
+sys.path.append(TPCRECO_PYTHON)                       # TPCReco PythonAnalysis/python: plotting_functions, utility_functions
 import plotting_functions as plf
 import utility_functions as utils
 import compare_lib as L
 
 RUN = "__RUN__"          # model
 INF = "__INF__"          # inference files infer/*_<INF>.npz (suffix _A: estimator A, as in notebooks/*.ipynb)
-BASE = "/home/jovyan/TPCReco/claude_results/ml_gnn/nb_analysis" + ("" if RUN == "v0_mirror" else "/" + RUN)
+BASE = f"{ML}/nb_analysis" + ("" if RUN == "v0_mirror" else "/" + RUN)
 for d in ("gnn", "tpcreco", "gnn_E9.85", "tpcreco_E9.85"):
     os.makedirs(f"{BASE}/{d}/fig_png", exist_ok=True)
 def figdir(d):          # plotting_functions saves to ./fig_png/<name>.png: one folder per algorithm
@@ -86,7 +90,7 @@ md("""### Event display (GNN)
 UVW projections of a few events. Colours are the GNN hit classes; symbols mark the endpoints (vertex, α end, ¹²C end)
 for truth, the GNN and TPCReco.""")
 code("""import event_display as ED
-H = dict(np.load(f"/home/jovyan/TPCReco/claude_results/ml_gnn/infer/mc_c0_{INF}_hits.npz"))
+H = dict(np.load(f"{ML}/infer/mc_c0_{INF}_hits.npz"))
 rows = np.where(res_sel & (M["chunk"] == 0))[0][:3]
 evs = [int(np.where((H["src"][:, 1] == 0) & (H["src"][:, 2] == M["i"][r]))[0][0]) for r in rows]
 pts = [{"truth": ("o", "k", [M["t_vtx"][r], M["t_aend"][r], M["t_cend"][r]]),
@@ -276,10 +280,10 @@ s = o16d & (Lr_d > 65); print(f"  TPCReco α length > 65 mm (the unexplained lon
 md("""Random examples of data events where the GNN disagrees with TPCReco (top) and agrees with it (bottom).
 Colours are the GNN hit classes; ○ = TPCReco endpoints, × = GNN endpoints.""")
 if V0:
-    code("""display(Image("/home/jovyan/TPCReco/claude_results/ml_gnn/fig/v0/data_bad.png"))
-display(Image("/home/jovyan/TPCReco/claude_results/ml_gnn/fig/v0/data_good.png"))""")
+    code("""display(Image(f"{REPO}/fig/v0/data_bad.png"))
+display(Image(f"{REPO}/fig/v0/data_good.png"))""")
 else:
-    code("""Hd = dict(np.load(f"/home/jovyan/TPCReco/claude_results/ml_gnn/infer/data_{INF}_hits.npz"))
+    code("""Hd = dict(np.load(f"{ML}/infer/data_{INF}_hits.npz"))
 rng = np.random.default_rng(1)
 for tag, sel in (("bad", bad), ("good", o16d & ~bad)):
     rows = rng.choice(np.where(sel)[0], size=min(4, sel.sum()), replace=False)
@@ -321,7 +325,7 @@ if V0:
       straggling, and data-like stray hits. This needs MC generation in the TPCReco environment.
     """)
 else:
-    cf = f"/home/jovyan/TPCReco/claude_results/ml_gnn/nb_analysis/{RUN}/conclusions.md"
+    cf = f"{REPO_DIR}/nb_analysis/{RUN}/conclusions.md"
     if os.path.exists(cf):
         md(open(cf).read())
 
@@ -341,5 +345,5 @@ if V0:
         "kinematics (see the conclusions at the end) and is superseded by `v1_geant`, see `ELITPC_analysis_GNN_v1_geant.ipynb`.", 1)
 nb["cells"] = C
 nb["metadata"] = {"kernelspec": {"display_name": "Python 3 (ipykernel)", "language": "python", "name": "python3"}}
-nbf.write(nb, "/home/jovyan/TPCReco/claude_results/ml_gnn/ELITPC_analysis_GNN" + ("" if V0 else "_" + RUN) + ".ipynb")
+nbf.write(nb, f"{REPO_DIR}/ELITPC_analysis_GNN" + ("" if V0 else "_" + RUN) + ".ipynb")
 print("written")

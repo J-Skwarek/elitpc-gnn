@@ -1,0 +1,9 @@
+# Jupyter, plus the dependencies of TPCReco's PythonAnalysis/python/plotting_functions.py and utility_functions.py,
+# used by notebooks/GNN_predict_resolution.ipynb and ELITPC_analysis_GNN*.ipynb
+-r requirements.txt
+jupyterlab
+nbclient
+nbformat
+tensorflow
+seaborn
+scikit-image

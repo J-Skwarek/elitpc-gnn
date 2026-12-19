@@ -20,7 +20,7 @@ import sp_tools as sp
 import sp_study as ss
 import graph_study as gs
 
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 F = 5
 NOISE = None
 KOFF = {"tc": 0, "tg": 100, "g190": 200, "tgg": 300}

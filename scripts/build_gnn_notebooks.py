@@ -4,8 +4,8 @@ The training notebook shows the model / feature / loss code inline: it is taken 
 scripts/gnn_model.py, so the notebook and the module (used for inference) can not drift apart.
 """
 import inspect, os, sys, nbformat as nbf
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
-sys.path.insert(0, f"{B}/scripts")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import REPO as B        # the notebooks are written to REPO/notebooks
 import gnn_model as gm
 from nb_guide import GUIDE
 os.makedirs(f"{B}/notebooks", exist_ok=True)
@@ -24,9 +24,11 @@ import matplotlib.pyplot as plt
 from IPython.display import display
 import warnings; warnings.filterwarnings("ignore", category=UserWarning)   # matplotlib marker warnings
 
-ML = "/home/jovyan/TPCReco/claude_results/ml_gnn"
-sys.path.insert(0, f"{ML}/scripts")
-sys.path.append("/home/jovyan/TPCReco/PythonAnalysis/python/")
+from pathlib import Path
+REPO = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "scripts" / "paths.py").exists())   # the repository
+sys.path.insert(0, str(REPO / "scripts"))
+from paths import WORK as ML, RUNS, TPCRECO_PYTHON   # ML: working area with graphs_*/, infer/ (see scripts/paths.py)
+sys.path.append(TPCRECO_PYTHON)                       # TPCReco PythonAnalysis/python: plotting_functions, utility_functions
 """
 
 # ====================================================================================== prediction notebook
@@ -290,7 +292,7 @@ code("""if not T["has_truth"] and T["has_reco"]:
 md("""## Saving predictions
 `P` (per-event GNN output) and `T` (truth / TPCReco) can be saved for later analysis.""")
 code("""# np.savez(f"{OUT}/predictions.npz", **{k: v for k, v in P.items() if k not in ("src", "t_stops", "t_pid")}, src=np.array([list(map(str, s)) for s in P["src"]]))
-os.chdir(f"{ML}/notebooks")""")
+os.chdir(REPO / "notebooks")""")
 
 nb = nbf.v4.new_notebook(); nb["cells"] = C; nb["metadata"] = KS
 if WHICH in ("all", "predict"):
@@ -360,7 +362,7 @@ WORKERS = 3                   # data-loader processes (augmentation + batching o
 SELECT = "pos"                # checkpoint selection on validation: "pos" (vertex + alpha-end median) or "loss"
 RUN_NAME = "nb_demo"          # weights -> runs/<RUN_NAME>/{best,last}.pt
 DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-OUT = f"{ML}/runs/{RUN_NAME}"; os.makedirs(OUT, exist_ok=True)
+OUT = f"{RUNS}/{RUN_NAME}"; os.makedirs(OUT, exist_ok=True)
 torch.manual_seed(0); np.random.seed(0)""")
 
 md("""## 1. Load the graphs and split them
@@ -532,7 +534,7 @@ code("""def plot_history(logs):
 
 logs = {RUN_NAME: history}
 for run in ("v1_geant", "v1_toy"):
-    f = f"{ML}/runs/{run}/log.jsonl"
+    f = f"{RUNS}/{run}/log.jsonl"
     if os.path.exists(f):
         logs[run] = [json.loads(l) for l in open(f)]
 plot_history(logs)""")
@@ -549,7 +551,7 @@ command-line options.
 Each run needs about 5 GB of GPU memory and takes about 2.5 min per epoch for 75k graphs on an L40S. The CPU limit
 on this server is 8 cores, so use `--workers 3` per run when two run at once.
 ```
-cd /home/jovyan/TPCReco/claude_results/ml_gnn
+cd <repository>          # set ELITPC_GNN_WORK to the directory with graphs_*/ (scripts/paths.py)
 python3 scripts/train_gnn.py --name v1_geant --gpu 0 --graphs graphs_v1g --variants 4 --select pos --epochs 40 --workers 3
 python3 scripts/train_gnn.py --name v1_toy   --gpu 1 --graphs graphs_v1  --variants 4 --select pos --epochs 40 --workers 3
 ELITPC_GEOM=190 python3 scripts/train_gnn.py --name g190 --gpu 1 --graphs graphs_g190 --variants 1 --select pos --epochs 60 --workers 2
@@ -563,7 +565,7 @@ New training data:
 3. `scripts/build_graphs.py <file> <variant> <out.pkl> <prefix>`.
 
 `scripts/pipeline_v1g.sh` runs steps 2–3 for one file. With 32 GB of memory, run at most 3 `make_labels.py` at once.""")
-code("""os.chdir(f"{ML}/notebooks")""")
+code("""os.chdir(REPO / "notebooks")""")
 
 nb = nbf.v4.new_notebook(); nb["cells"] = C; nb["metadata"] = KS
 if WHICH in ("all", "train"):

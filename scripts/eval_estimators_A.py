@@ -17,7 +17,7 @@ one-track/two-track test does not work: the two 8Be alphas go forward in a narro
 import sys, os, pickle, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gnn_model as gm, gnn_datasets as gd, error_analysis as EA, data_checks as DC
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B, CR
 rob = lambda x: 0.7413 * np.subtract(*np.nanpercentile(x, [75, 25])) if np.isfinite(x).sum() > 2 else np.nan
 VARIANTS = ("E0", "A1", "A1M", "A1MC")
 
@@ -105,7 +105,7 @@ def main(gpu="0"):
         meta = dict(name=tag, graphs=[f"infer/{tag}.pkl"], geom="130", truth=None, tpcreco=None)
         G, meta = gd.load_graphs(meta); P = gm.predict(m130, G)
         E = run_variants(m130, G, P)
-        Et, var = tag.split("_c0_"); t = np.load(f"/home/jovyan/TPCReco/claude_results/mcdata/mc/{Et}_c0_truth.npz")
+        Et, var = tag.split("_c0_"); t = np.load(f"{CR}/mcdata/mc/{Et}_c0_truth.npz")
         i = np.array([int(s[2]) for s in P["src"]])
         T = dict(t_vtx=t["vtx"][i], t_aend=t["a_stop"][i], t_cend=t["c_stop"][i])
         cont = gd._inside(T["t_vtx"], "130") & gd._inside(T["t_aend"], "130") & gd._inside(T["t_cend"], "130")

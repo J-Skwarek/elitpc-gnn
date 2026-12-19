@@ -11,10 +11,10 @@ Widths are robust (0.7413 IQR); 'tail' = fraction more than 3 robust sigma from 
 
   data_checks.py <gnn_run>    -> prints MC (truth / TPCReco / GNN, E9.78 best) and data (TPCReco / GNN) tables
 """
-import sys, glob, numpy as np
-sys.path.insert(0, "/home/jovyan/TPCReco/claude_results/ml_gnn/scripts")
+import os, sys, glob, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare_lib as L
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 M_A, M_C, Q = 3727.379, 11174.862, -7.162
 rob = lambda x: 0.7413 * np.subtract(*np.nanpercentile(x, [75, 25]))
 

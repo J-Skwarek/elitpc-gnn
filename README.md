@@ -239,7 +239,12 @@ Figures quoted in `docs/STUDY_LOG.md` sections 5–8 predate estimator A (they u
 | `scripts/train_gnn.py` | training script |
 | `scripts/build_graphs.py`, `sp_tools.py`, `build_infer.py` | raw image → hits → spacepoints → graph (MC with labels / data) |
 | `scripts/make_labels.py` | per-hit MC truth labels |
-| `scripts/gnn_datasets.py` | dataset presets (MC, data, CNN reference sample), truth and TPCReco matching |
+| `scripts/gnn_datasets.py` | dataset presets (examples, MC, data, CNN reference sample), truth and TPCReco matching |
+| `scripts/paths.py` | all directories (repository, models, working area, external inputs), with environment overrides |
+| `scripts/dz_tools.py`, `deco_tools.py` | AGET response and deconvolution (232 ns → 80 ns Gaussian), used by `sp_tools.py` |
+| `scripts/use_reco_analysis.py` | reader for TPCReco TrackTree files |
+| `scripts/quickstart.py` | the quick start below, on the example events |
+| `examples/` | 100 example MC events (190 mbar Geant4): labelled graphs, and the raw images of 20 of them |
 | `scripts/event_display_tpc.py` | TPCReco-style event display |
 | `scripts/gen_mc_*.sh`, `pipeline_*.sh` | MC production |
 | `notebooks/GNN_model_and_training.ipynb` | the model and training code explained step by step, with a short demo training |
@@ -253,22 +258,58 @@ Figures quoted in `docs/STUDY_LOG.md` sections 5–8 predate estimator A (they u
 
 ### Quick start
 
+```bash
+git clone https://github.com/J-Skwarek/elitpc-gnn.git
+cd elitpc-gnn
+pip install -r requirements.txt        # PyTorch: pick the CUDA or CPU build from pytorch.org if pip's default does not fit
+```
+
 ```python
 import sys; sys.path.insert(0, "scripts")
 import gnn_model as gm, gnn_datasets as gd
 
-model, args = gm.load_model("v1_geant", "best", "cuda:0")
-G, meta = gd.load_graphs("data130")          # or a preset MC sample, or dict(images="my_images.npy", geom="130")
-P = gm.predict(model, G)                     # per event: vtx, aend, cend, bend (8Be ends), sp_cls_frac, ...
+model, args = gm.load_model("g190", "best", "cpu")        # or "cuda:0"; models: runs/<name>/
+G, meta = gd.load_graphs("example190")                    # 100 example events shipped in examples/
+P = gm.predict(model, G)                                   # per event: vtx, aend, cend, bend (8Be ends), sp_cls_frac, ...
+T = gd.truth_and_reco(meta, P)                             # truth (t_vtx, t_aend, ...) aligned with P
 ```
 
-Requirements: Python 3, PyTorch ≥ 2.4 (CUDA recommended), NumPy, SciPy, matplotlib; pandas and Jupyter for the
-notebooks.
+`scripts/quickstart.py` runs exactly this and prints the resolution on the example events (about a minute on a CPU).
+Your own events: `gd.load_graphs(dict(images="my_images.npy", geom="130"))`. The images are an (N, 3, 256, 512) array of
+raw ADC per (plane U/V/W, strip, time cell), sections summed. The graphs are built once and cached in `infer/`.
+
+**Examples in `examples/`.** These are Geant4 MC events in the conditions of the `g190` model: 190 mbar, test split,
+no noise. They are not real data, and raw data are not in the repository.
+- `example190`: 100 labelled graphs with truth.
+- `example190_images`: the raw images of the first 20 of those events. Loading it runs the full preprocessing: hits,
+  deconvolution, spacepoints, graph.
+
+**Paths** (`scripts/paths.py`). Every script takes its directories from there, and you can override each one with
+an environment variable:
+
+| variable | default | what |
+|---|---|---|
+| `ELITPC_GNN_WORK` | the repository | working area: `graphs_*/`, `infer/`, `lab/`, `cnnref/` (the presets other than the examples) |
+| `ELITPC_GNN_RUNS` | `runs/` | trained models |
+| `TPCRECO_PYTHON` | `../TPCReco/PythonAnalysis/python` | TPCReco `plotting_functions` / `utility_functions`, used by `notebooks/GNN_predict_resolution.ipynb` and the `ELITPC_analysis_GNN*` notebooks |
+| `ELITPC_CR` | the original server | TPCReco MC / data images and TrackTrees (`mcdata/`) of the original study |
+| `TPCRECO_BUILD` | the original server | TPCReco build for MC production (`make_labels.py`) |
+
+**Notebooks.**
+- The notebooks find the repository from their working directory.
+- `GNN_predict_resolution.ipynb` needs TPCReco's `PythonAnalysis/python`, from
+  [TPCReco](https://github.com/akalinow/TPCReco) branch `devel_AK`. Clone TPCReco next to this repository or set
+  `TPCRECO_PYTHON`, and install `requirements-notebooks.txt` (TensorFlow, seaborn, scikit-image).
+- To run the notebooks on the examples, set `RUN = "g190"` and `DATASET = "example190"`; for the event display use
+  `"example190_images"`.
+- The default presets (`geant130_test`, `data130`, ...) need the full samples in `ELITPC_GNN_WORK`. The outputs
+  saved in the notebooks come from those samples.
 
 ### Not included
 
 - The MC images and graphs (~230 GB); `gen_mc_*.sh` and `pipeline_*.sh` regenerate them.
 - Raw data.
 
-The scripts were written on one server and contain its absolute paths (`/home/jovyan/TPCReco/claude_results/...`, the
-`B` / `CR` / `RUNS` variables at the top of the files). Point them to your copy to run elsewhere.
+MC production (`make_labels.py`, `gen_mc_*.sh`, `pipeline_*.sh`) needs TPCReco with the patch in `patches/`, ROOT and
+Geant4. The study scripts (`sp_study.py`, `quality*.py`, `compare_*.py`, `eval_estimators_A.py`, ...) also need the
+original MC and data samples (`ELITPC_CR`).

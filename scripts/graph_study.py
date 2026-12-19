@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sp_tools as sp
 import sp_study as ss
 
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 FS = (1, 2, 5)
 CELL = float(sp.ZC[1] - sp.ZC[0])   # mm per time cell (0.2 at 130 mbar / 1764 V)
 

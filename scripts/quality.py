@@ -30,7 +30,7 @@ import sp_tools as sp
 import sp_study as ss
 import graph_study as gs
 
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 EXIST = ~np.isnan(sp.POS)
 
 

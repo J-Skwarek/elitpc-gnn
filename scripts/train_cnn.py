@@ -21,7 +21,7 @@ ap.add_argument("--lr", type=float, default=1e-3); ap.add_argument("--patience",
 ap.add_argument("--img", default="img")    # img = observed image (with noise for tg/tc), sig = true signal only
 ap.add_argument("--eval_only", type=int, default=0)
 a = ap.parse_args()
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 OUT = f"{B}/runs/{a.name}"; os.makedirs(OUT, exist_ok=True)
 dev = torch.device(f"cuda:{a.gpu}" if torch.cuda.is_available() else "cpu")
 torch.manual_seed(0); np.random.seed(0)

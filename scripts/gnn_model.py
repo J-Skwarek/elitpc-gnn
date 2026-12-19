@@ -7,10 +7,11 @@ Used by notebooks/GNN_predict_resolution.ipynb; notebooks/GNN_model_and_training
     model, args = gm.load_model("v1_geant", "best", device="cuda:0")
     P = gm.predict(model, graphs, args)          # per-event dict: vtx, aend, cend (mm, detector frame), truth, ...
 """
-import json, zlib, numpy as np, torch
+import os, sys, json, zlib, numpy as np, torch
 import torch.nn as nn, torch.nn.functional as Fn
 
-RUNS = "/home/jovyan/TPCReco/claude_results/ml_gnn/runs"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import RUNS
 PV = np.array([[0.0, 1.0], [0.866025404, -0.5], [-0.866025404, -0.5]], np.float32)   # strip-coordinate unit vectors U, V, W
 S = 50.0      # coordinate scale [mm]
 OS = 10.0     # offset scale [mm]

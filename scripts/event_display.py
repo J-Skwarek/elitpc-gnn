@@ -1,8 +1,8 @@
 """UVW event displays with GNN hit classes and GNN / TPCReco / truth endpoints.
   event_display.py <hits.npz> <out.png> <title> ev1 ev2 ...   (event indices of the npz)
 Extra endpoint sets are read from the same row index of compare_lib.data() / test-set npz when available."""
-import sys, numpy as np, matplotlib.pyplot as plt
-sys.path.insert(0, "/home/jovyan/TPCReco/claude_results/ml_gnn/scripts")
+import os, sys, numpy as np, matplotlib.pyplot as plt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare_lib as L
 PV = np.array([[0.0, 1.0], [0.866025404, -0.5], [-0.866025404, -0.5]])
 CC = ["0.75", "tab:red", "tab:blue", "tab:green"]; CN = ["noise", "α", "¹²C", "⁸Be α"]

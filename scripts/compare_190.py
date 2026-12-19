@@ -11,7 +11,7 @@ training/test set (MergedEvent_..._filtered_length_30-100mm). UVWT uses utility_
 (190 mbar, 6.46 mm/us): strip units for u/v/w, time cells for t, the units of WAWTPC_ML_UVWT.ipynb.
 """
 import sys, numpy as np, pandas as pd
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 rob = lambda x: 0.7413 * np.subtract(*np.nanpercentile(x, [75, 25]))
 
 

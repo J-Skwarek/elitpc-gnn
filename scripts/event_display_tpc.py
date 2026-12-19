@@ -12,10 +12,11 @@ white, as in the TPCReco GUI), with reconstructed / true vertex and track ends p
               (7.7 cells) with respect to the truth frame used by the GNN and the MC truth. TPCReco works on the raw image
               (its points are already in that frame: shift 0; gnn_datasets subtracts 1.54 mm at 130 mbar, so use 7.7 there).
 """
-import numpy as np, matplotlib.pyplot as plt
+import os, sys, numpy as np, matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from mpl_toolkits.axes_grid1 import make_axes_locatable
-CR = "/home/jovyan/TPCReco/claude_results"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
 # ROOT kBird palette (TColor::SetPalette(kBird), the ROOT 6 default used by TPCReco's colz plots)
 _ST = [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0]
 _R = [0.2082, 0.0592, 0.0780, 0.0232, 0.1802, 0.5301, 0.8186, 0.9956, 0.9764]
@@ -28,7 +29,7 @@ _GEOM = {}
 
 def geometry(geom):
     if geom not in _GEOM:
-        G = np.load(f"{CR}/deco_usecases/geometry_{geom}mbar.npz")
+        G = np.load(paths.geometry(geom))
         _GEOM[geom] = (G["strip_pos"], G["pitch_vec"], G["z_of_cell"])
     return _GEOM[geom]
 

@@ -9,8 +9,9 @@ Compared, on truth-selected 16O events:
   - track-length distributions of the truth (alpha), to confirm the same generator
 """
 import sys, glob, numpy as np
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
-ZC = np.load("/home/jovyan/TPCReco/claude_results/deco_usecases/geometry_190mbar.npz")["z_of_cell"]
+from paths import WORK as B
+from paths import geometry
+ZC = np.load(geometry("190"))["z_of_cell"]
 
 
 def fwhm(y):

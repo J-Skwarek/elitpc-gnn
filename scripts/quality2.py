@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sp_tools as sp
 import sp_study as ss
 
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 
 
 def feats(img):

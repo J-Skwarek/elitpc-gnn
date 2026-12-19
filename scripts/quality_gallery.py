@@ -1,8 +1,8 @@
 """Gallery of events per quality category: python quality_gallery.py <kind> <name> <expr> [n]  (expr over feature dict Q)"""
-import sys, glob, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-sys.path.insert(0, "/home/jovyan/TPCReco/claude_results/ml_gnn/scripts")
+import os, sys, glob, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sp_tools as sp
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"; CR = "/home/jovyan/TPCReco/claude_results"
+from paths import WORK as B, CR
 kind, name, expr = sys.argv[1:4]; n = int(sys.argv[4]) if len(sys.argv) > 4 else 6
 Q = dict(np.load(f"{B}/quality/all_{kind}.npz"))
 sel = np.where(eval(expr, {"np": np}, {"Q": Q}))[0]

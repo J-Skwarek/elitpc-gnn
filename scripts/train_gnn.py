@@ -35,7 +35,7 @@ ap.add_argument("--graphs", default="graphs")  # comma-separated graph directori
 ap.add_argument("--select", default="loss")    # checkpoint selection on validation: loss (sum of losses) | pos (vtx + aend medians)
 ap.add_argument("--eval_only", type=int, default=0)  # 1: evaluate best.pt and last.pt on test, no training
 a = ap.parse_args()
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 OUT = f"{B}/runs/{a.name}"; os.makedirs(OUT, exist_ok=True)
 torch.manual_seed(a.seed); np.random.seed(a.seed)
 dev = torch.device(f"cuda:{a.gpu}")

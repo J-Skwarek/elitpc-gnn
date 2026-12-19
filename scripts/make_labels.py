@@ -17,11 +17,11 @@ Outputs (section-summed, (3, 256, 512) per event, index [dir, strip number, cell
   <out>_frac.npy  float16 (N,3,256,512)  signal fraction of that track
   <out>_truth.npz per event/track truth: reaction type, track pid/start/stop/energy, SimHits (pos, edep) per track
 """
-import sys, glob, argparse, numpy as np, uproot
+import os, sys, glob, argparse, numpy as np, uproot
 from scipy.fft import rfft, irfft
 from scipy.signal import fftconvolve
-CR = "/home/jovyan/TPCReco/claude_results"
-sys.path.insert(0, CR)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import CR, TPCRECO_BUILD
 import deco_tools as dt_
 
 ap = argparse.ArgumentParser()
@@ -66,7 +66,7 @@ def electronics(raw):
 # ---- truth (PyROOT) -------------------------------------------------------------------------------------------
 import ROOT
 ROOT.gROOT.SetBatch(True)
-B = "/home/jovyan/TPCReco_7_12_26/build_claude"
+B = TPCRECO_BUILD
 ROOT.gSystem.Load(f"{B}/DataFormats/libTPCDataFormats.so"); ROOT.gSystem.Load(f"{B}/MonteCarlo/UtilsMC/libTPCUtilsMC.so")
 f = ROOT.TFile.Open(a.inp); tr = f.Get("TPCData"); tr.SetBranchStatus("Event*", 0)
 T = {k: [] for k in ("rt", "vtx", "ntrk")}

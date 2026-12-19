@@ -1,5 +1,5 @@
 import numpy as np
-B="/home/jovyan/TPCReco/claude_results/ml_gnn/graph"
+from paths import WORK; B = f"{WORK}/graph"
 M=dict(np.load(f"{B}/gs_mc.npz")); D=dict(np.load(f"{B}/gs_data.npz"))
 L=[]; p=L.append
 flat=M["a_cosz"]<0.2; steep=M["a_cosz"]>0.5

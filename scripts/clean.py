@@ -26,7 +26,7 @@ import numpy as np, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sp_study as ss
 
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn/quality"
+from paths import WORK; B = f"{WORK}/quality"
 L = []
 p = L.append
 

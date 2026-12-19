@@ -19,7 +19,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sp_tools as sp
 
-CR = "/home/jovyan/TPCReco/claude_results"
+from paths import CR
 WFRAC = 0.05
 DCUT = 3.0          # mm: "real" spacepoint
 SHIFT_MM = 7.7 * 0.2    # data reco is on the RAW image: AGET delay of 7.7 cells (dz_tools.SHIFT_CELLS) at 0.2 mm/cell

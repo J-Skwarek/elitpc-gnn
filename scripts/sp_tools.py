@@ -10,17 +10,17 @@ threshold, inside 8-connected clusters of >= MINPIX pixels.
 Spacepoints: in each time cell, every (U, V) hit pair predicts u_W = -(u_U + u_V); every W hit of the same cell
 with |u_U + u_V + u_W| <= TOL becomes a candidate.  (x, y) = least squares over the three planes = (2/3) PV^T u.
 """
-import sys, numpy as np
+import os, sys, numpy as np
 from scipy import ndimage
-CR = "/home/jovyan/TPCReco/claude_results"
-sys.path.insert(0, CR); sys.path.insert(0, f"{CR}/diffzdep")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import CR, geometry
 import dz_tools as dz
 
 import os
 # ELITPC_GEOM=190: 190 mbar / 3332 V (0.2584 mm per cell), the conditions of the CNN gun sample: no plane gains and
 # MC charge units (x1, not the 5.21 ADC/unit of the 130 mbar data tuning), so the thresholds keep the same S/N
 GEOM = os.environ.get("ELITPC_GEOM", "130")
-G = dict(np.load(f"{CR}/deco_usecases/geometry_{GEOM}mbar.npz"))
+G = dict(np.load(geometry(GEOM)))
 POS, PV, ZC = G["strip_pos"], G["pitch_vec"], G["z_of_cell"]
 NOISE_RMS = np.array([15.0, 12.4, 12.5])        # deconvolved, section-summed, measured on the data noise pool
 THR = 4.5 * NOISE_RMS / (5.21 if GEOM == "190" else 1.0)

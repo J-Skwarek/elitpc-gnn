@@ -1,6 +1,6 @@
 """Text summary of sp/*.npz (MC vs data) -> stdout and sp/summary.txt"""
 import numpy as np, glob, sys
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"; sub = sys.argv[1] if len(sys.argv) > 1 else "sp"
+from paths import WORK as B; sub = sys.argv[1] if len(sys.argv) > 1 else "sp"
 def load(p):
     fs = [np.load(f) for f in sorted(glob.glob(p))]
     return {k: np.concatenate([f[k] for f in fs]) for k in fs[0].files}

@@ -7,7 +7,7 @@ Writes infer/<set>_<run>_A.npz with the keys of infer_gnn.py (+ bend: the two 8B
 import sys, os, pickle, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import torch, gnn_model as gm
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 run = sys.argv[1]; ckpt = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else "best"
 dev = "cpu" if ("--cpu" in sys.argv or not torch.cuda.is_available()) else "cuda:0"
 torch.set_num_threads(int(os.environ.get("THREADS", "2")))

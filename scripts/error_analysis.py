@@ -16,7 +16,7 @@ Per event (contained 16O(g,a)12C, truth from the graph):
 import sys, os, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gnn_model as gm, gnn_datasets as gd
-B = "/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 rob = lambda x: 0.7413 * np.subtract(*np.nanpercentile(x, [75, 25])) if len(x) else np.nan
 
 

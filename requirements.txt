@@ -1,0 +1,10 @@
+# core: model, preprocessing, inference, training (scripts/, notebooks/GNN_model_and_training.ipynb, GNN_event_display.ipynb)
+torch>=2.4
+numpy
+scipy
+matplotlib
+pandas
+scikit-learn
+# reading TPCReco ROOT files (TrackTrees, the CNN reference sample)
+uproot
+awkward

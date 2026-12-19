@@ -6,7 +6,8 @@
   build_infer.py dig:<tag> <c> <out.pkl>  any digitized variant mcdata/dig/PEventTPC_<tag>_img.npy (c = chunk number)
   build_infer.py data <k> <out.pkl>   mcdata/data/img_<k>.npy (real alpha+C candidates of run 2022-08-22T22:03)
   build_infer.py npy:<path> 0 <out.pkl>  any (N,3,256,512) image file, e.g. npy:cnnref/final_img.npy (190 mbar CNN
-                                      reference sample; run with ELITPC_GEOM=190)
+                                      reference sample; run with ELITPC_GEOM=190); a .npz file must hold the
+                                      array under the key "images"
 
 Every event is kept; events that fail the graph cuts (< 50 SPs or < 6 hits in a plane) get g["skip"] = True and no
 arrays, so the analysis can count them as GNN failures.
@@ -16,7 +17,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_graphs as bg
 
-CR = "/home/jovyan/TPCReco/claude_results"
+from paths import CR
 DUMMY = dict(trk_ev=np.array([0]), trk_pid=np.zeros(1, int), trk_stop=np.zeros((1, 3)), trk_start=np.zeros((1, 3)),
              hit_ev=np.array([-1]), hit_pos=np.zeros((1, 3)), hit_trk=np.zeros(1, int), rt=np.zeros(1, int),
              vtx=np.zeros((1, 3)))
@@ -44,8 +45,8 @@ if __name__ == "__main__":
         path = f"{CR}/mcdata/dig/PEventTPC_{SRC[4:]}_img.npy"
     else:
         path = f"{CR}/mcdata/dig/PEventTPC_E9.78_c{K}_best_img.npy" if SRC == "mc" else f"{CR}/mcdata/data/img_{K}.npy"
-    I = np.load(path, mmap_mode="r")
-    with Pool(int(os.environ.get("NPROC", 24))) as p:
+    I = np.load(path)["images"] if path.endswith(".npz") else np.load(path, mmap_mode="r")
+    with Pool(int(os.environ.get("NPROC", 4))) as p:
         res = p.map(one, range(len(I)), chunksize=4)
     pickle.dump(res, open(out, "wb"), protocol=4)
     print("done", out, sum(not r["skip"] for r in res), "of", len(res))

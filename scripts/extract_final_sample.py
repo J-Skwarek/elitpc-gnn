@@ -5,8 +5,12 @@ the TPCReco/CNN plots) into the formats of this study:
   cnnref/final_truth.npz  sim_start/sim_end (N, 2, 3) and pid (N, 2) of SimEvent/mySegments; reco_* the same for RecoEvent
 """
 import uproot, numpy as np, awkward as ak
-P = "/home/jovyan/TPCReco/resources/TPCReco_MC_final_sample.root:TPCData"
-O = "/home/jovyan/TPCReco/claude_results/ml_gnn/cnnref"
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import WORK
+# TPCReco resources/ file (the CNN reference MC sample); env TPCRECO_FINAL_SAMPLE
+P = os.environ.get("TPCRECO_FINAL_SAMPLE", "/home/jovyan/TPCReco/resources/TPCReco_MC_final_sample.root") + ":TPCData"
+O = f"{WORK}/cnnref"
 t = uproot.open(P); N = t.num_entries
 img = np.lib.format.open_memmap(f"{O}/final_img.npy", mode="w+", dtype=np.float32, shape=(N, 3, 256, 512))
 j = 0      # the dense Event/myChargeArray branch is empty in this file: fill from the sparse map (dir, sec, strip, cell)

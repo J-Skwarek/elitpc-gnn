@@ -1,7 +1,7 @@
 """Shared loaders for the GNN-vs-TPCReco comparison (MC E9.78 'best' and data run 2022-08-22T22:03)."""
-import sys, numpy as np
-CR = "/home/jovyan/TPCReco/claude_results"
-sys.path.insert(0, f"{CR}/ml_gnn/scripts"); sys.path.insert(0, f"{CR}/deco_usecases")
+import os, sys, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import CR, WORK
 import sp_study as ss
 from use_reco_analysis import load as load_tt
 ZSHIFT = ss.SHIFT_MM     # TPCReco runs on the RAW image: its z includes the 7.7-cell AGET delay
@@ -16,7 +16,7 @@ def mc(run="v0_mirror", E="9.78", var="best", chunks=range(4)):
     E9.78 'best' (4 chunks) = the main comparison sample; other (E, var) use infer/E<E>_c<c>_<var>_<run>.npz."""
     out = []
     for c in chunks:
-        d = np.load(f"{CR}/ml_gnn/infer/mc_{run}.npz" if (E, var) == ("9.78", "best") else f"{CR}/ml_gnn/infer/E{E}_c{c}_{var}_{run}.npz")
+        d = np.load(f"{WORK}/infer/mc_{run}.npz" if (E, var) == ("9.78", "best") else f"{WORK}/infer/E{E}_c{c}_{var}_{run}.npz")
         t = dict(np.load(f"{CR}/mcdata/mc/E{E}_c{c}_truth.npz")); n = len(t["rt"])
         o = dict(chunk=np.full(n, c), i=np.arange(n), rt=t["rt"], t_vtx=t["vtx"], t_aend=t["a_stop"], t_cend=t["c_stop"])
         o["cont"] = np.array([ss.inside(t["vtx"][j]) and ss.inside(t["a_stop"][j]) and ss.inside(t["c_stop"][j]) for j in range(n)])
@@ -37,8 +37,8 @@ def mc(run="v0_mirror", E="9.78", var="best", chunks=range(4)):
 
 def data(run="v0_mirror"):
     """one row per data event in mcdata/data/img_k (real alpha+C candidates): TPCReco + GNN + cleaning flags."""
-    d = np.load(f"{CR}/ml_gnn/infer/data_{run}.npz")
-    C = dict(np.load(f"{CR}/ml_gnn/quality/clean_data.npz"))
+    d = np.load(f"{WORK}/infer/data_{run}.npz")
+    C = dict(np.load(f"{WORK}/quality/clean_data.npz"))
     out = []
     for k in range(10):
         R = dict(np.load(f"{CR}/mcdata/data/rows_{k}.npz")); n = len(R["eventId"])

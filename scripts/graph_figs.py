@@ -1,5 +1,5 @@
 import re, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-B="/home/jovyan/TPCReco/claude_results/ml_gnn"
+from paths import WORK as B
 D=dict(np.load(f"{B}/graph/gs_data.npz"))
 plt.rcParams.update({"font.size":10,"axes.spines.top":False,"axes.spines.right":False,"axes.grid":True,"grid.color":"#e6e6e6"})
 fig,ax=plt.subplots(1,2,figsize=(11,3.8),constrained_layout=True)
